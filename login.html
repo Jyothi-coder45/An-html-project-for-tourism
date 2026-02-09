@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Booking Form</title>
+    <link rel="stylesheet" href="style2.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e3f2fd;
+            text-align: center;
+            padding: 20px;
+        }
+        .booking-form {
+            background: white;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+            text-align: left;
+            border: 3px solid #64b5f6;
+        }
+        .booking-form h2 {
+            color: #1976d2;
+            text-align: center;
+        }
+        .booking-form input, .booking-form select, .booking-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 2px solid #64b5f6;
+            border-radius: 5px;
+            background: #e3f2fd;
+        }
+        .booking-form button {
+            background: #1976d2;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        .booking-form button:hover {
+            background: #1565c0;
+        }
+        .traveler-details {
+            margin-top: 10px;
+            padding: 10px;
+            border: 2px solid #64b5f6;
+            border-radius: 5px;
+            background-color: #e3f2fd;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .hidden {
+            display: none;
+        }
+        #empty{
+            padding: 10px 10px 10px 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="booking-form">
+        <h2>Book Your Trip</h2>
+        <div id="empty">
+        <form id="travel-form">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name">
+            <div class="error-message" id="name-error"></div>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+            <div class="error-message" id="email-error"></div>
+
+            <label for="destination">Destination:</label>
+            <select id="destination" name="destination" onchange="handleDestinationChange()">
+                <option value="">Select Destination</option>
+                <option value="Paris">Paris</option>
+                <option value="New York">New York</option>
+                <option value="Tokyo">Tokyo</option>
+                <option value="Dubai">Dubai</option>
+                <option value="Others">Others</option>
+            </select>
+            <div class="error-message" id="destination-error"></div>
+
+            <input type="text" id="custom-destination" name="custom-destination" placeholder="Enter custom destination" class="hidden">
+
+            <label for="date">Travel Date:</label>
+            <input type="date" id="date" name="date">
+            <div class="error-message" id="date-error"></div>
+
+            <label for="travelers">Number of Travelers:</label>
+            <input type="number" id="travelers" name="travelers" min="1" max="10" placeholder="Enter number of travelers" onchange="addTravelerFields()">
+            <div class="error-message" id="travelers-error"></div>
+
+            <div id="traveler-info"></div>
+
+            <label for="message">Additional Requests:</label>
+            <textarea id="message" name="message" rows="3" placeholder="Enter any special requests"></textarea>
+
+            <button type="submit">Book Now</button>
+        </div>
+        </form>
+    </div>
+
+    <script>
+        function handleDestinationChange() {
+            let destination = document.getElementById("destination").value;
+            let customDestination = document.getElementById("custom-destination");
+            
+            if (destination === "Others") {
+                customDestination.classList.remove("hidden");
+            } else {
+                customDestination.classList.add("hidden");
+            }
+        }
+
+        function addTravelerFields() {
+            let numTravelers = document.getElementById("travelers").value;
+            let travelerInfoDiv = document.getElementById("traveler-info");
+            travelerInfoDiv.innerHTML = "";
+
+            if (numTravelers > 1) {
+                for (let i = 2; i <= numTravelers; i++) {
+                    let travelerDiv = document.createElement("div");
+                    travelerDiv.classList.add("traveler-details");
+
+                    travelerDiv.innerHTML = `
+                        <h4>Traveler ${i} Details</h4>
+                        <label for="traveler-name-${i}">Name:</label>
+                        <input type="text" id="traveler-name-${i}" name="traveler-name-${i}" placeholder="Enter traveler ${i} name">
+                        <div class="error-message" id="traveler-name-error-${i}"></div>
+
+                        <label for="traveler-age-${i}">Age:</label>
+                        <input type="number" id="traveler-age-${i}" name="traveler-age-${i}" min="1" placeholder="Enter traveler ${i} age">
+                        <div class="error-message" id="traveler-age-error-${i}"></div>
+
+                        <label for="traveler-email-${i}">Email:</label>
+                        <input type="email" id="traveler-email-${i}" name="traveler-email-${i}" placeholder="Enter traveler ${i} email">
+                        <div class="error-message" id="traveler-email-error-${i}"></div>
+                    `;
+                    travelerInfoDiv.appendChild(travelerDiv);
+                }
+            }
+        }
+
+        document.getElementById("travel-form").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+
+            let isValid = true;
+
+            function showError(id, message) {
+                document.getElementById(id).textContent = message;
+            }
+
+            function clearErrors() {
+                document.querySelectorAll(".error-message").forEach(error => error.textContent = "");
+            }
+
+            clearErrors();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let destination = document.getElementById("destination").value;
+            let date = document.getElementById("date").value;
+            let travelers = document.getElementById("travelers").value;
+
+            if (name === "") showError("name-error", "Full Name is required."), isValid = false;
+            if (email === "") showError("email-error", "Email is required."), isValid = false;
+            if (destination === "") showError("destination-error", "Please select a destination."), isValid = false;
+            if (date === "") showError("date-error", "Travel Date is required."), isValid = false;
+            if (travelers === "" || travelers < 1) showError("travelers-error", "Enter a valid number of travelers."), isValid = false;
+
+            if (isValid) {
+                window.location.href = "confirmation.html";
+            }
+        });
+    </script>
+
+</body>
+</html>
