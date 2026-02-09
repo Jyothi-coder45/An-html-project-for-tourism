@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Tourism Website</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e3f2fd;
+            margin: 0;
+            padding: 0;
+            color: #1e3a8a;
+        }
+
+        header {
+            background-color: #1565c0;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            background: #1976d2;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero {
+            background: url('hero-banner.jpg') no-repeat center center/cover;
+            color:#1976d2 ;
+            padding: 80px 20px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .section h2 {
+            color: #0d47a1;
+        }
+
+        .destinations {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .destination-card {
+            background: #bbdefb;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            width: 30%;
+            margin: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background: #1976d2;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #0d47a1;
+        }
+
+        footer {
+            background: #1565c0;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        Welcome to Your Next Adventure
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="app.html">Back to Main Page</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#offers">Special Offers</a></li>
+            <li><a href="#tips">Travel Tips</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <div class="hero">
+            Discover the world's most amazing places. Travel, explore, and create unforgettable memories!
+        </div>
+
+        <!-- Popular Destinations -->
+        <div class="section" id="destinations">
+            <h2>Popular Destinations</h2>
+            <div class="destinations">
+                <div class="destination-card">
+                    <img src="paris.jpg" alt="Paris">
+                    <h3>Paris, France</h3>
+                    <p>The city of love, fashion, and history.</p>
+                    <button class="btn">Explore</button>
+                </div>
+                <div class="destination-card">
+                    <img src="maldives.jpg" alt="Maldives">
+                    <h3>Maldives</h3>
+                    <p>Paradise with white sandy beaches and clear blue waters.</p>
+                    <button class="btn">Explore</button>
+                </div>
+                <div class="destination-card">
+                    <img src="switzerland.jpg" alt="Switzerland">
+                    <h3>Switzerland</h3>
+                    <p>Breathtaking landscapes and scenic mountain views.</p>
+                    <button class="btn">Explore</button>
+                </div>
+                <div class="destination-card">
+                    <img src="bali.jpg" alt="Bali">
+                    <h3>Bali, Indonesia</h3>
+                    <p>Stunning beaches, temples, and nightlife.</p>
+                    <button class="btn">Explore</button>
+                </div>
+                <div class="destination-card">
+                    <img src="dubai.webp" alt="Dubai">
+                    <h3>Dubai, UAE</h3>
+                    <p>Luxury, skyscrapers, and desert adventures.</p>
+                    <button class="btn">Explore</button>
+                </div>
+                <div class="destination-card">
+                    <img src="rome.jpg" alt="Rome">
+                    <h3>Rome, Italy</h3>
+                    <p>History, culture, and delicious food.</p>
+                    <button class="btn">Explore</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Offers -->
+        <div class="section" id="offers">
+            <h2>Special Offers</h2>
+            <p>✨ Limited-time discounts on exclusive destinations. Book now and save up to 40%!</p>
+            <button class="btn">View Offers</button>
+        </div>
+
+        <!-- Travel Tips -->
+        <div class="section" id="tips">
+            <h2>Travel Tips</h2>
+            <ul>
+                <li>✔ Pack light and travel smart.</li>
+                <li>✔ Always carry a power bank and travel adapter.</li>
+                <li>✔ Learn basic phrases of the local language.</li>
+                <li>✔ Keep digital copies of your travel documents.</li>
+            </ul>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="section" id="testimonials">
+            <h2>What Our Travelers Say</h2>
+            <p>⭐⭐⭐⭐⭐ "The best travel experience ever!" - Sarah J.</p>
+            <p>⭐⭐⭐⭐⭐ "Amazing destinations and great service!" - Mark W.</p>
+            <p>⭐⭐⭐⭐⭐ "Highly recommended for family trips!" - Emily L.</p>
+            <p>⭐⭐⭐⭐⭐ "Fantastic budget-friendly options!" - John K.</p>
+        </div>
+
+        <!-- Contact Us -->
+<!-- Contact Us -->
+<div class="section" id="contact">
+    <h2>Contact Us</h2>
+    <p>
+        📧 Email: 
+        <a href="mailto:support@horizonescape.com" style="color: #1565c0; text-decoration: none;">
+            support@horizonescapes.com
+        </a>
+    </p>
+    <p>
+        📞 Phone: 
+        <a href="tel:+1234567890" style="color: #1565c0; text-decoration: none;">
+            +123 456 7890
+        </a>
+    </p>
+    <p>
+        📸 Instagram: 
+        <a href="https://www.instagram.com/horizon_escapes_/" target="_blank" style="color: #1565c0; text-decoration: none;">
+            @horizon_escapes_
+        </a>
+    </p>
+</div>
+
+    <footer>
+        &copy; 2025 Horizon Escapes| Explore the world with us!
+    </footer>
+
+</body>
+</html>
